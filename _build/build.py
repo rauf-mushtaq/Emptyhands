@@ -1439,7 +1439,7 @@ def build_blog():
       <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Journal</a></div>
       <div class="article-meta"><span class="cat">%(cat)s</span><span>%(min)d min read</span></div>
       <h1 style="margin-top:.4em">%(title)s</h1>
-      <p class="muted" style="margin:0">By Azeem Mushtaq Sensei &amp; the EmptyHands team</p>
+      <p class="muted" style="margin:0">By EmptyHands School</p>
     </div>
   </header>
   %(cover)s
@@ -1467,7 +1467,7 @@ def build_blog():
             'cta': cta_band(),
         }
         art = {'@type': 'BlogPosting', 'headline': p['title'], 'description': p['excerpt'],
-               'author': {'@type': 'Person', 'name': 'Azeem Mushtaq'}, 'publisher': {'@id': BUSINESS_ID}, 'mainEntityOfPage': page_url('blog/%s.html' % p['slug'])}
+               'author': {'@type': 'Organization', 'name': 'EmptyHands School', 'url': BASE_URL}, 'publisher': {'@id': BUSINESS_ID}, 'mainEntityOfPage': page_url('blog/%s.html' % p['slug'])}
         if p['cover']:
             art['image'] = BASE_URL + 'assets/img/' + p['cover']['file']
         page('blog/%s.html' % p['slug'], p['title'], p['excerpt'], body, 'blog', schema=[art], crumb=[('Journal', 'blog/index.html'), (p['title'], None)])
