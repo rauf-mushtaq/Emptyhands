@@ -468,6 +468,7 @@ YUDANSHA = [
     ('Leila Mushtaq', 'Senpai - ShoDan', '', 'leila.webp', 'Leila began Karate-Dō at the age of three, and it has been part of her life ever since, shaping her passion for the performing arts. A student at Sylvia Young Theatre School, where she has found her love of drama and dance, she often sees parallels between the stage and the dojo. Her journey has taken her from a weekly fun class to leading sessions, both online and in the dojo.', '1'),
     ('Adwaitha Vinayan', 'Senpai - ShoDan', '', 'adwaitha.webp', 'Adwaitha has trained in Karate-Dō since the age of seven. Karate and the Dojo Kun have helped her grow in confidence and become strong and grounded, discovering that vulnerability need not be a weakness. Finding personal balance and overcoming anxiety has been her greatest achievement. Adwaitha is an outstanding, all-round karateka.', '1'),
     ('Dhillon Baines', 'Senpai - ShoDan', '', 'dhillon.webp', 'Dhillon has practised Karate-Dō since the age of four and is deeply committed to EmptyHands. He trains every week without fail, always accompanied by his dad, Bobby, who takes a keen interest in his progress. Karate, and the Dojo Kun in particular, has helped Dhillon develop strong interpersonal skills. He is an outstanding karateka with excellent technique.', '1'),
+    ('Rauf Mushtaq', 'ShoDan', 'December 2026', 'rauf.webp', "For Rauf Mushtaq, Karate has been a lifelong journey that began at the age of four. His passion for training has never wavered, even when progress required extra patience and determination. Inspired by the teachings of Karate and the stories of Karate Kid and Cobra Kai, he has developed confidence, resilience, and a strong belief in himself. Beyond his own training, Rauf's greatest contributions have been his deep appreciation of the Dojo Kun and his creation of the dojo website, helping to share the values and spirit of Karate with a wider community.", '1'),
     ('Rayyan Javaid', 'ShoDan', 'December 2018', 'rayyan-dan-profile-pic-230x300-1.webp', 'Rayyan joined EmptyHands in 2011, and his attendance and loyalty have been exemplary. He regularly excels in kumite and has been singled out by visiting instructors for his technique and form. After joining the black belt programme in 2017, he worked tirelessly towards Yudansha, often mentoring his peers along the way.', '1'),
     ('Dhaniyal Hameed', 'ShoDan', 'December 2017', 'dhaniyal-yudansha-2-768x1042-1.webp', 'Dhaniyal began training in 2008 and has been a dedicated, loyal student with an excellent attendance record, taking part in many dojo workshops and events. He joined the black belt programme in 2015 and worked tirelessly towards Yudansha. His determination and pursuit of excellence earned the admiration of his peers.', '1'),
     ('Ismael Adam', 'ShoDan', 'June 2015', 'ismael.webp', 'Ismael began training at EmptyHands in 2006. His attendance and loyalty have been exemplary, and visiting instructors have noted his technique and form. Having found his own style within the syllabus, he is a shining example of a karateka who pursues his goals with persistence.', '1'),
@@ -684,7 +685,7 @@ def build_home():
 <section class="section section--alt">
   <div class="wrap center narrow reveal">
     <span class="eyebrow">有段者 · Yudansha</span>
-    <h2>Fifteen black belts and counting</h2>
+    <h2>Sixteen black belts and counting</h2>
     <p class="lead">Every name on the Yudansha wall started exactly where you will: a nervous white belt on their very first night.</p>
     <div class="faces" style="margin:36px 0">%(faces)s</div>
     <a class="btn" href="yudansha.html">Visit the Yudansha wall</a>
@@ -910,7 +911,7 @@ def build_about():
       <span class="eyebrow">The story</span>
       <h2>Founded by Azeem Mushtaq Sensei in 2006</h2>
       <p class="lead">EmptyHands Karate School welcomes everyone. The mission is simple: a safe space where people can learn and grow through martial arts, healing and bodywork.</p>
-      <p>Hundreds of students have trained at the dojo since it opened, reaching personal and martial arts goals along the way - and fifteen have earned their black belt.</p>
+      <p>Hundreds of students have trained at the dojo since it opened, reaching personal and martial arts goals along the way - and sixteen have earned their black belt.</p>
       <p>Martial arts are about far more than physical skill. They build confidence, discipline and a sense of belonging, and many students describe the experience as life-changing, pointing to the self-esteem and resilience they have gained.</p>
     </div>
     <div class="reveal reveal-d1">
@@ -1034,7 +1035,7 @@ def build_yudansha():
                      'Every student who has earned a black belt at EmptyHands - each one a story of years of patience, effort and loyalty.', '有段者', None, 'Yudansha wall') + '''
 <section class="section">
   <div class="wrap">
-    <div class="section-head reveal"><div><span class="eyebrow">Shodan and above</span><h2>Fifteen black belts since 2006</h2></div>
+    <div class="section-head reveal"><div><span class="eyebrow">Shodan and above</span><h2>Sixteen black belts since 2006</h2></div>
     <p class="lead">Select a name to read their story.</p></div>
     <div class="people">%s</div>
   </div>
