@@ -105,6 +105,13 @@
       hs.setAttribute('aria-label', hf.muted ? 'Turn sound on' : 'Mute');
     };
     var playFilm = function () { var p = hf.play(); if (p && p.catch) p.catch(function () {}); };
+    /* The logo is the opening picture: it fades once the film is actually playing. On a
+       phone it sits over the headline, so it also clears by itself after a moment. */
+    var heroEl = hf.closest('.hero');
+    var logoDone = function () { heroEl.classList.add('logo-done'); };
+    hf.addEventListener('playing', logoDone);
+    if (!hf.paused && hf.readyState > 2) logoDone();
+    if (window.matchMedia('(max-width: 760px)').matches) setTimeout(logoDone, 1600);
     if (!reduceMotion) {
       hf.muted = false;
       var first = hf.play();

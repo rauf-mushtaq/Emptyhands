@@ -234,6 +234,21 @@ p { margin: 0 0 1.1em; }
     linear-gradient(180deg, rgba(20, 18, 15, .5) 0%, rgba(20, 18, 15, 0) 20%, rgba(20, 18, 15, 0) 60%, rgba(20, 18, 15, .85) 100%);
 }
 .hero.has-film .hero-kanji { display: none; }
+/* The EmptyHands logo is the opening picture of the home hero; it fades once the film is playing */
+.hero-logo {
+  position: absolute; z-index: 0; top: 50%; right: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
+  width: clamp(180px, min(22vw, 46vh), 400px); height: auto; transform: translateY(-50%);
+  border-radius: 22px; box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .7); pointer-events: none;
+  transition: opacity .9s var(--ease) 1.2s, visibility 0s linear 2.1s;
+}
+.hero.logo-done .hero-logo { opacity: 0; visibility: hidden; }
+@media (orientation: portrait) and (min-width: 761px) {
+  .hero-logo { top: calc(var(--header-h) + 70px); right: auto; left: 50%; transform: translateX(-50%); width: clamp(160px, min(34vw, 100svh - 800px), 380px); }
+}
+@media (max-width: 760px) {
+  /* No free space beside the text on a phone, so the logo shows briefly over it, then clears */
+  .hero-logo { z-index: 2; top: calc(var(--header-h) + 60px); right: auto; left: 50%; transform: translateX(-50%); width: min(72vw, 320px); border-radius: 18px; transition: opacity .7s var(--ease) .6s, visibility 0s linear 1.3s; }
+}
 .hero-sound {
   position: absolute; right: var(--gutter); top: calc(var(--header-h) + 18px); z-index: 3;
   display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border: 0; border-radius: 999px; cursor: pointer;

@@ -571,7 +571,8 @@ def build_home():
 
     body = '''
 <section class="hero has-film">
-  <video data-bg data-film autoplay muted loop playsinline preload="auto" poster="assets/img/dojo-film-poster.jpg"><source src="assets/video/dojo-film.mp4" type="video/mp4"></video>
+  <video data-bg data-film autoplay muted loop playsinline preload="auto" poster="assets/img/hero-start.jpg"><source src="assets/video/dojo-film.mp4" type="video/mp4"></video>
+  <img class="hero-logo" src="assets/img/hero-logo.webp" width="800" height="800" alt="" aria-hidden="true" decoding="async">
   <button class="hero-sound" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg><span>Tap for sound</span></button>
   <div class="wrap">
     <span class="eyebrow">Karate, Tai Chi, Yoga &amp; Shiatsu in Ilford · Est. 2006</span>
