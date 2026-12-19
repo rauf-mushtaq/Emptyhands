@@ -573,7 +573,10 @@ def build_home():
 <section class="hero has-film">
   <video data-bg data-film autoplay muted loop playsinline preload="auto" poster="assets/img/hero-start.jpg"><source src="assets/video/dojo-film.mp4" type="video/mp4"></video>
   <img class="hero-logo" src="assets/img/hero-logo.webp" width="800" height="800" alt="" aria-hidden="true" decoding="async">
-  <button class="hero-sound" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg><span>Tap for sound</span></button>
+  <div class="hero-controls">
+    <button class="video-toggle" type="button" aria-label="Pause video"></button>
+    <button class="hero-sound" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg><span>Tap for sound</span></button>
+  </div>
   <div class="wrap">
     <span class="eyebrow">Karate, Tai Chi, Yoga &amp; Shiatsu in Ilford · Est. 2006</span>
     <h1>The way of the empty hand</h1>
@@ -586,7 +589,6 @@ def build_home():
       <div><strong>5</strong><span>Disciplines</span></div>
     </div>
   </div>
-  <button class="video-toggle" aria-label="Pause video"></button>
 </section>
 
 <section class="section">

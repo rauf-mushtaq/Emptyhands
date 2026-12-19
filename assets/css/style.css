@@ -239,7 +239,7 @@ p { margin: 0 0 1.1em; }
   position: absolute; z-index: 0; top: 50%; right: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
   width: clamp(180px, min(22vw, 46vh), 400px); height: auto; transform: translateY(-50%);
   border-radius: 22px; box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .7); pointer-events: none;
-  transition: opacity .9s var(--ease) 1.2s, visibility 0s linear 2.1s;
+  transition: opacity .35s var(--ease), visibility 0s linear .35s;
 }
 .hero.logo-done .hero-logo { opacity: 0; visibility: hidden; }
 @media (orientation: portrait) and (min-width: 761px) {
@@ -247,11 +247,15 @@ p { margin: 0 0 1.1em; }
 }
 @media (max-width: 760px) {
   /* No free space beside the text on a phone, so the logo shows briefly over it, then clears */
-  .hero-logo { z-index: 2; top: calc(var(--header-h) + 60px); right: auto; left: 50%; transform: translateX(-50%); width: min(72vw, 320px); border-radius: 18px; transition: opacity .7s var(--ease) .6s, visibility 0s linear 1.3s; }
+  .hero-logo { z-index: 2; top: calc(var(--header-h) + 60px); right: auto; left: 50%; transform: translateX(-50%); width: min(72vw, 320px); border-radius: 18px; }
+}
+/* Home hero film controls: pause/play and sound, side by side at the top right where they are easy to see */
+.hero-controls {
+  position: absolute; right: var(--gutter); top: calc(var(--header-h) + 18px); z-index: 3;
+  display: flex; align-items: center; gap: 10px;
 }
 .hero-sound {
-  position: absolute; right: var(--gutter); top: calc(var(--header-h) + 18px); z-index: 3;
-  display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border: 0; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 12px 20px; border: 0; border-radius: 999px; cursor: pointer;
   background: var(--seal); color: #fff; font: 700 .82rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
   box-shadow: 0 0 0 0 rgba(168, 52, 42, .6); animation: sound-pulse 2s infinite;
 }
@@ -267,17 +271,19 @@ p { margin: 0 0 1.1em; }
   .hero.has-film::before { background: linear-gradient(180deg, rgba(20, 18, 15, .55) 0%, rgba(20, 18, 15, .45) 22%, rgba(20, 18, 15, .78) 45%, rgba(20, 18, 15, .95) 100%); }
 }
 .video-toggle {
-  position: absolute; right: var(--gutter); bottom: 24px; z-index: 2; width: 42px; height: 42px; border-radius: 50%;
-  border: 1px solid var(--line-light); background: rgba(20, 18, 15, .4); color: var(--paper); cursor: pointer;
-  display: grid; place-items: center;
+  display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 12px 20px 12px 18px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--paper); color: var(--night); font: 700 .82rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, .6);
 }
-.video-toggle svg { width: 14px; height: 14px; }
+.video-toggle:hover { background: #fff; }
+.video-toggle svg { width: 14px; height: 14px; flex: none; }
 @media (max-width: 760px) {
   .hero::before { background: linear-gradient(180deg, rgba(20, 18, 15, .6), rgba(20, 18, 15, .55) 40%, rgba(20, 18, 15, .95)); }
   .hero-kanji { display: none; }
   .hero-stats { grid-template-columns: repeat(2, 1fr); }
   .hero-stats div:nth-child(n+3) { padding-top: 16px; }
-  .video-toggle { display: none; }
+  .hero-controls { gap: 8px; top: calc(var(--header-h) + 30px); }
+  .video-toggle, .hero-sound { padding-left: 14px; padding-right: 14px; letter-spacing: .1em; }
 }
 
 /* Page hero (inner pages) */

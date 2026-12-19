@@ -79,10 +79,13 @@
   var vt = $('.video-toggle');
   if (vt) {
     var hv = $('.hero video');
+    /* Built once and only updated after, so a tap on the icon or label still counts as a tap
+       on this button (the page-wide "tap for sound" listener checks where the tap landed). */
+    vt.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path/></svg><span></span>';
+    var vtIcon = $('path', vt), vtText = $('span', vt);
     var setIcon = function () {
-      vt.innerHTML = hv.paused
-        ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>'
-        : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+      vtIcon.setAttribute('d', hv.paused ? 'M6 4l14 8-14 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z');
+      vtText.textContent = hv.paused ? 'Play' : 'Pause';
       vt.setAttribute('aria-label', hv.paused ? 'Play background video' : 'Pause background video');
     };
     vt.addEventListener('click', function () {
@@ -105,8 +108,8 @@
       hs.setAttribute('aria-label', hf.muted ? 'Turn sound on' : 'Mute');
     };
     var playFilm = function () { var p = hf.play(); if (p && p.catch) p.catch(function () {}); };
-    /* The logo is the opening picture: it fades once the film is actually playing. On a
-       phone it sits over the headline, so it also clears by itself after a moment. */
+    /* The logo is the opening picture until the film's first frame plays, then it clears at
+       once. On a phone it sits over the headline, so it also clears by itself after a moment. */
     var heroEl = hf.closest('.hero');
     var logoDone = function () { heroEl.classList.add('logo-done'); };
     hf.addEventListener('playing', logoDone);
