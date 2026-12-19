@@ -571,7 +571,7 @@ def build_home():
 
     body = '''
 <section class="hero has-film">
-  <video data-bg data-film autoplay muted loop playsinline preload="auto" poster="assets/img/hero-start.jpg"><source src="assets/video/dojo-film.mp4" type="video/mp4"></video>
+  <video data-bg data-film autoplay muted loop playsinline preload="auto" poster="assets/img/hero-start.jpg"><source src="assets/video/dojo-film-2026.mp4" type="video/mp4"></video>
   <img class="hero-logo" src="assets/img/hero-logo.webp" width="800" height="800" alt="" aria-hidden="true" decoding="async">
   <div class="hero-controls">
     <button class="video-toggle" type="button" aria-label="Pause video"></button>
@@ -1398,7 +1398,7 @@ def build_gallery():
     <div class="section-head reveal"><div><span class="eyebrow">Film</span><h2>The EmptyHands dojo film</h2></div>
     <a class="link-arrow" href="%s" target="_blank" rel="noopener">More on YouTube</a></div>
     <div class="film reveal">
-      <video preload="metadata" playsinline poster="assets/img/dojo-film-poster.jpg"><source src="assets/video/dojo-film.mp4" type="video/mp4"></video>
+      <video preload="metadata" playsinline poster="assets/img/dojo-film-poster.jpg"><source src="assets/video/dojo-film-2026.mp4" type="video/mp4"></video>
       <button class="film-play" aria-label="Play the EmptyHands dojo film"><span>%s</span></button>
       <div class="film-meta">EmptyHands Karate School<strong>Trailers 1 &amp; 2 mixed · with music · 2 min 25</strong></div>
     </div>
