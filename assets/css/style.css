@@ -172,7 +172,15 @@ p { margin: 0 0 1.1em; }
 .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
 .menu-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 1240px) {
+/* Laptops and iPads in landscape: the full menu stays on show, set a little tighter so it fits */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .site-header .wrap { gap: 12px; }
+  .nav { gap: 0; }
+  .nav > a:not(.btn), .nav-group > button { padding: 0 7px; letter-spacing: .07em; font-size: .72rem; }
+  .nav .btn { margin-left: 6px; padding-left: 14px; padding-right: 14px; letter-spacing: .07em; }
+  .brand img { height: 104px; }
+}
+@media (max-width: 900px) {
   .menu-toggle { display: block; position: relative; z-index: 2; }
   .nav {
     position: fixed; inset: 0; flex-direction: column; align-items: stretch; gap: 0;
@@ -922,4 +930,4 @@ a.pillar[aria-current="page"] .link-arrow::after { content: none; }
 .hero-wb:hover { background: rgba(246, 242, 234, .2); transform: translateY(-2px); }
 .hero-wb .k { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--seal); color: #fff; display: grid; place-items: center; font: 700 1.1rem/1 var(--serif); }
 .hero-wb strong { color: var(--bronze-3); }
-@media (max-width: 1240px) { .nav > a[href$="wellbeing.html"] { color: var(--seal); } }
+@media (max-width: 900px) { .nav > a[href$="wellbeing.html"] { color: var(--seal); } }
