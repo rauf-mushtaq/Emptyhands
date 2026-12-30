@@ -108,27 +108,12 @@
       hs.setAttribute('aria-label', hf.muted ? 'Turn sound on' : 'Mute');
     };
     var playFilm = function () { var p = hf.play(); if (p && p.catch) p.catch(function () {}); };
-    var heroEl = hf.closest('.hero');
-    var logoDone = function () { heroEl.classList.add('logo-done'); };
-    if (!window.matchMedia('(max-width: 760px)').matches) {
-      /* Beside the headline, the logo is the opening picture until the film's first frame plays. */
-      hf.addEventListener('playing', logoDone);
-      if (!hf.paused && hf.readyState > 2) logoDone();
-    } else {
-      /* On a phone the logo sits over the headline. Once it has loaded it stays still for a
-         moment and then fades gently, whatever the film is doing, so it never flashes on and
-         off. If it hasn't loaded within 2.5 seconds it isn't shown at all. */
-      var hl = $('.hero-logo', heroEl);
-      var giveUp = setTimeout(logoDone, 2500);
-      var hold = function () { clearTimeout(giveUp); setTimeout(logoDone, 1800); };
-      if (!hl || (hl.complete && !hl.naturalWidth)) logoDone();
-      else if (hl.complete) hold();
-      else { hl.addEventListener('load', hold); hl.addEventListener('error', logoDone); }
+    if (window.matchMedia('(max-width: 760px)').matches) {
       /* The film opens with a flickering black-and-white ink effect which, cropped to a phone
-         screen, looks like the picture glitching. Phones start the film just after it, on the
-         still logo, and skip it again each time the film loops back to the start. */
-      /* Only when the browser can jump there, and never more than a few tries in a row, so a
-         film that can't be skipped just plays from the start. */
+         screen, looks like the picture glitching. Phones start the film just after it and skip
+         it again each time the film loops back to the start: only when the browser can jump
+         there, and never more than a few tries in a row, so a film that can't be skipped just
+         plays from the start. */
       var SKIP = 1.8, tries = 0;
       var skipIntro = function () {
         var s = hf.seekable;
