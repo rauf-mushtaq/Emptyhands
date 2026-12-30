@@ -242,7 +242,8 @@ p { margin: 0 0 1.1em; }
     linear-gradient(180deg, rgba(20, 18, 15, .5) 0%, rgba(20, 18, 15, 0) 20%, rgba(20, 18, 15, 0) 60%, rgba(20, 18, 15, .85) 100%);
 }
 .hero.has-film .hero-kanji { display: none; }
-/* The EmptyHands logo is the opening picture of the home hero; it fades once the film is playing */
+/* The EmptyHands logo is the opening picture of the home hero; it fades once the film is playing
+   (on a phone, after a short steady moment: see main.js) */
 .hero-logo {
   position: absolute; z-index: 0; top: 50%; right: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
   width: clamp(180px, min(22vw, 46vh), 400px); height: auto; transform: translateY(-50%);
@@ -255,7 +256,7 @@ p { margin: 0 0 1.1em; }
 }
 @media (max-width: 760px) {
   /* No free space beside the text on a phone, so the logo shows briefly over it, then clears */
-  .hero-logo { z-index: 2; top: calc(var(--header-h) + 60px); right: auto; left: 50%; transform: translateX(-50%); width: min(72vw, 320px); border-radius: 18px; }
+  .hero-logo { z-index: 2; top: calc(var(--header-h) + 60px); right: auto; left: 50%; transform: translateX(-50%); width: min(72vw, 320px); border-radius: 18px; transition: opacity .7s var(--ease), visibility 0s linear .7s; }
 }
 /* Home hero film controls: pause/play and sound, side by side at the top right where they are easy to see */
 .hero-controls {
